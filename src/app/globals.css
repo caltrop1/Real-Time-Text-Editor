@@ -85,7 +85,9 @@ body {
 }
 
 .tiptap {
-  
+  :first-child {
+    margin-top: 0;
+  }
   /* Table-specific styling */
   table {
     border-collapse: collapse;
@@ -146,6 +148,7 @@ body {
     cursor: ew-resize;
     cursor: col-resize;
   }
+
   /* Heading styles */
   h1,
   h2,
@@ -181,56 +184,70 @@ body {
   h6 {
     font-size: 1rem;
   }
-}
 
-/* List styles */
-ul,
-ol {
-  padding: 0 1rem;
-  margin: 1.25rem 1rem 1.25rem 0.4rem;
-}
-ul li {
-  list-style-type: disc;
-
-  p {
-    margin-top: 0.25em;
-    margin-bottom: 0.25em;
+  /* List styles */
+  ul,
+  ol {
+    padding: 0 1rem;
+    margin: 1.25rem 1rem 1.25rem 0.4rem;
   }
-}
 
-ol li {
-  list-style-type: decimal;
-  p {
-    margin-top: 0.25em;
-    margin-bottom: 0.25em;
-  }
-}
-/* Task list specific styles */
-ul[data-type="taskList"] {
-  list-style: none;
-  margin-left: 0;
-  padding: 0;
+  ul li {
+    list-style-type: disc;
 
-  li {
-    align-items: flex-start;
-    display: flex;
-
-    > label {
-      flex: 0 0 auto;
-      margin-right: 0.5rem;
-      user-select: none;
-    }
-
-    > div {
-      flex: 1 1 auto;
+    p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
     }
   }
 
-  input[type="checkbox"] {
-    cursor: pointer;
+  ol li {
+    list-style-type: decimal;
+
+    p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
   }
 
+  /* Task list specific styles */
   ul[data-type="taskList"] {
-    margin: 0;
+    list-style: none;
+    margin-left: 0;
+    padding: 0;
+
+    li {
+      align-items: flex-start;
+      display: flex;
+
+      > label {
+        flex: 0 0 auto;
+        margin-right: 0.5rem;
+        user-select: none;
+      }
+
+      > div {
+        flex: 1 1 auto;
+      }
+    }
+
+    input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    ul[data-type="taskList"] {
+      margin: 0;
+    }
+  }
+  /* Image Specific Styles */
+  img {
+    display: block;
+    height: auto;
+    margin: 1.5rem 0;
+    max-width: 100%;
+
+    &.ProseMirror-selectednode {
+      outline: 3px solid var(--purple);
+    }
   }
 }
